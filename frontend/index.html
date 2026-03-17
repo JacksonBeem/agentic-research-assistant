@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BEEMSEARCH - Tech Research Assistant</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="noise-layer"></div>
+    <main class="app-shell">
+      <section class="panel panel-input">
+        <header class="brand">
+          <h1>BEEMSEARCH</h1>
+          <p>AI-powered tech research</p>
+        </header>
+
+        <label for="topic-input" class="input-label">What do you want to research?</label>
+        <textarea
+          id="topic-input"
+          placeholder="What is the current state of WebAssembly runtimes?"
+          minlength="10"
+          maxlength="500"
+        ></textarea>
+
+        <div class="audience-group" role="radiogroup" aria-label="Audience">
+          <button type="button" class="audience-btn" data-audience="technical">Technical</button>
+          <button type="button" class="audience-btn active" data-audience="both">Both</button>
+          <button type="button" class="audience-btn" data-audience="executive">Executive</button>
+        </div>
+
+        <button id="run-btn" class="run-btn" type="button">Run Research</button>
+        <p class="hint">Press Ctrl/Cmd + Enter to run</p>
+        <p id="error-banner" class="error-banner hidden"></p>
+      </section>
+
+      <section id="progress-panel" class="panel panel-progress hidden">
+        <div class="progress-header">
+          <div class="heading-wrap">
+            <h2>RESEARCH IN PROGRESS</h2>
+            <span class="pulse-dot" aria-hidden="true"></span>
+          </div>
+          <div class="progress-meta"><span id="progress-count">0</span>/9 complete</div>
+        </div>
+        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+        <div id="agents-list" class="agents-list"></div>
+      </section>
+
+      <section id="results-panel" class="panel panel-results hidden">
+        <div class="results-header">
+          <h2>RESEARCH COMPLETE</h2>
+        </div>
+
+        <div class="tab-switcher" role="tablist">
+          <button id="tab-technical" class="tab-btn active" data-tab="technical" type="button">
+            Technical Report
+          </button>
+          <button id="tab-executive" class="tab-btn" data-tab="executive" type="button">
+            Executive Report
+          </button>
+        </div>
+
+        <article id="markdown-preview" class="markdown-preview"></article>
+
+        <div class="download-row">
+          <button class="download-btn" data-format="md" data-audience="technical">↓ Technical .md</button>
+          <button class="download-btn" data-format="docx" data-audience="technical">↓ Technical .docx</button>
+          <button class="download-btn" data-format="md" data-audience="executive">↓ Executive .md</button>
+          <button class="download-btn" data-format="docx" data-audience="executive">↓ Executive .docx</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
